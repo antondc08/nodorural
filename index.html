@@ -1022,8 +1022,33 @@ window.NODORURAL_CONFIG = {
   .chat-window-wrapper .chat-header h1 { font-family: "Inter Tight", "Inter", sans-serif; margin: 0; letter-spacing: -0.02em; }
   .chat-window-wrapper { font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
   .chat-window-wrapper .chat-window-toggle { box-shadow: 0 14px 34px -10px rgba(18,128,92,.75); }
+  /* Ventana: sombra y borde para separarla de la página */
+  .chat-window-wrapper .chat-window {
+    box-shadow: 0 40px 90px -24px rgba(7,19,14,.55), 0 10px 28px rgba(7,19,14,.22);
+    border: 1px solid rgba(15,40,30,.12);
+  }
+  /* Cabecera con botón de cerrar */
+  .chat-window-wrapper .chat-header { position: relative; padding-right: 66px; }
+  .nr-chat-cerrar {
+    position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.08); color: #fff;
+    display: grid; place-items: center; cursor: pointer; transition: background .2s, transform .2s;
+  }
+  .nr-chat-cerrar:hover { background: rgba(255,255,255,.18); transform: rotate(90deg); }
+  .nr-chat-cerrar:focus-visible { outline: 2px solid #6EE7B7; outline-offset: 2px; }
+  .nr-chat-cerrar svg { width: 18px; height: 18px; }
+  /* Conversación con scroll propio, sin arrastrar la página */
+  .chat-window-wrapper .chat-layout { min-height: 0; }
+  .chat-window-wrapper .chat-body {
+    min-height: 0; overflow-y: auto !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin; scrollbar-color: rgba(18,128,92,.45) transparent;
+  }
+  .chat-window-wrapper .chat-body::-webkit-scrollbar { width: 8px; }
+  .chat-window-wrapper .chat-body::-webkit-scrollbar-thumb { background: rgba(18,128,92,.4); border-radius: 8px; border: 2px solid #F6F8F7; }
+  .chat-window-wrapper .chat-body::-webkit-scrollbar-track { background: transparent; }
+  .chat-window-wrapper .chat-messages-list { margin-top: 0; }
   @media (max-width: 560px) {
-    :root { --chat--window--width: calc(100vw - 24px); --chat--window--height: calc(100vh - 110px); }
+    :root { --chat--window--width: calc(100vw - 24px); --chat--window--height: calc(100dvh - 110px); }
   }
 </style>
 <script type="module">
@@ -1051,6 +1076,41 @@ window.NODORURAL_CONFIG = {
         }
       }
     });
+
+    // Botón de cerrar en la cabecera, Escape para cerrar y scroll al último mensaje
+    var cerrarChat = function () {
+      var v = document.querySelector('.chat-window');
+      var t = document.querySelector('.chat-window-toggle');
+      if (v && v.offsetParent !== null && t) t.click();
+    };
+    var alFinal = function () {
+      var b = document.querySelector('.chat-window .chat-body');
+      if (b) b.scrollTop = b.scrollHeight;
+    };
+    var listaVista = null;
+    var preparar = function () {
+      var cab = document.querySelector('.chat-window .chat-header');
+      if (cab && !cab.querySelector('.nr-chat-cerrar')) {
+        var x = document.createElement('button');
+        x.type = 'button';
+        x.className = 'nr-chat-cerrar';
+        x.setAttribute('aria-label', 'Cerrar el asistente');
+        x.title = 'Cerrar';
+        x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+        x.addEventListener('click', cerrarChat);
+        cab.appendChild(x);
+      }
+      var lista = document.querySelector('.chat-window .chat-messages-list');
+      if (lista && lista !== listaVista) {
+        listaVista = lista;
+        new MutationObserver(function () { requestAnimationFrame(alFinal); })
+          .observe(lista, { childList: true, subtree: true, characterData: true });
+        alFinal();
+      }
+    };
+    new MutationObserver(preparar).observe(document.body, { childList: true, subtree: true });
+    preparar();
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarChat(); });
   }
 </script>
 </body>
