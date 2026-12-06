@@ -298,6 +298,11 @@ section{position:relative}
 .acord summary i svg{width:14px;height:14px;color:var(--verde)}
 .acord details[open] summary i{transform:rotate(45deg);background:#E7F5EE}
 .acord details p{padding:0 26px 24px;color:var(--gris);font-size:15.5px}
+.acord .priv{padding-bottom:14px}
+#privacidad{scroll-margin-top:96px}
+.acord .priv p{padding-bottom:12px}
+.acord .priv b{color:var(--tinta);font-weight:600}
+.acord .priv a,.legal a{color:var(--verde);text-decoration:underline;text-underline-offset:2px}
 
 .cta{background:linear-gradient(135deg,#0B2A1F 0%,#0F4532 40%,#12805C 100%);color:#fff;overflow:hidden;padding:110px 0}
 .cta .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
@@ -711,7 +716,16 @@ dialog::backdrop{background:rgba(7,19,14,.6);backdrop-filter:blur(4px)}
       <details><summary>¿Y si no encajo en el pueblo?<i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></i></summary><p>Para eso existe la estancia de prueba: pruebas el nodo y el pueblo antes de decidir nada, con acompañamiento durante todo el proceso.</p></details>
       <details><summary>¿Cómo sé que la conexión va a funcionar?<i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></i></summary><p>Cada nodo tiene fibra o una alternativa de respaldo, y auditamos la velocidad, la latencia y la estabilidad antes de abrir.</p></details>
       <details><summary>¿Quién paga los nodos?<i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></i></summary><p>Tres fuentes: los ayuntamientos, que ceden el edificio y cofinancian la apertura; las empresas, que contratan estancias y formación; y las personas, con estancias, cursos y servicios premium. El motor de IA se financia con una ayuda pública a la innovación.</p></details>
-      <details><summary>¿Qué hacéis con mis datos?<i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></i></summary><p>Tu itinerario se personaliza con lo que tú nos cuentas y con tu consentimiento, conforme al RGPD. Solo lo usamos para responderte y preparar tu propuesta. Los asistentes te avisan de que son una inteligencia artificial.</p></details>
+      <details id="privacidad"><summary>¿Qué hacéis con mis datos?<i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></i></summary>
+        <div class="priv">
+          <p><b>Quién los trata.</b> NodoRural, la empresa ficticia del proyecto académico del Grupo 6 de Gestión de la Innovación y Transformación Digital Empresarial (UIE, campus de A Coruña). Para cualquier cosa sobre tus datos, escríbenos desde el formulario de esta web.</p>
+          <p><b>Para qué y con qué base.</b> Para responder a tu consulta, preparar tu propuesta de itinerario y, si lo pides, agendar una reunión. Lo hacemos con tu consentimiento al enviar el formulario o escribir al asistente (art. 6.1.a del RGPD) y para atender lo que nos pides antes de cualquier acuerdo (art. 6.1.b).</p>
+          <p><b>Quién nos ayuda.</b> Google (hojas de cálculo, correo y el modelo de inteligencia artificial Gemini), n8n (automatizaciones) y Cal.com (citas) tratan los datos por encargo nuestro, con las garantías que exige el RGPD. No los cedemos a nadie más.</p>
+          <p><b>Cuánto tiempo.</b> Solo mientras dura la evaluación de la asignatura. Después se borran.</p>
+          <p><b>Tus derechos.</b> Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad, y retirar tu consentimiento cuando quieras, escribiéndonos por el formulario. También puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>
+          <p><b>Inteligencia artificial.</b> Los asistentes son una inteligencia artificial y te lo dicen. Ninguna decisión que te afecte se toma solo de forma automática: siempre la revisa una persona del equipo (art. 22 del RGPD).</p>
+        </div>
+      </details>
       <details><summary>¿Dónde están los nodos?<i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></i></summary><p>Estamos eligiendo los municipios piloto con cuatro condiciones: vivienda, fibra o alternativa, compromiso municipal y servicios básicos. Si tu ayuntamiento quiere ser uno de ellos, escríbenos.</p></details>
     </div>
   </div>
@@ -765,7 +779,7 @@ dialog::backdrop{background:rgba(7,19,14,.6);backdrop-filter:blur(4px)}
       <select id="f3" name="field-3" required><option value="" selected disabled>Elige una opción</option><option>Persona que teletrabaja</option><option>Empresa</option><option>Ayuntamiento</option></select><div class="err">Elige una opción.</div></div>
     <div class="campo"><label for="f4">¿Qué estás buscando?</label><textarea id="f4" name="field-4" placeholder="Cuéntanos en pocas líneas qué necesitas" required></textarea><div class="err">Cuéntanos qué buscas.</div></div>
     <input class="trampa" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="legal">Usamos estos datos solo para responderte. La propuesta la redacta una inteligencia artificial y la revisa el equipo.</p>
+    <p class="legal">Al enviar aceptas que tratemos tus datos para responderte. La propuesta la redacta una inteligencia artificial y la revisa el equipo. <a href="#privacidad" data-privacidad>Cómo tratamos tus datos</a>.</p>
     <button class="btn btn-pri" type="submit" id="enviar">Enviar</button>
   </form>
   <div class="estado" id="ok" hidden>
@@ -932,6 +946,14 @@ window.NODORURAL_CONFIG = {
   $$('[data-cerrar]').forEach(function (b) { b.addEventListener('click', cerrar); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) cerrar(); });
   $('#reintentar').addEventListener('click', function () { vista('form'); });
+  $$('[data-privacidad]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (dlg.open) dlg.close();
+      var d = $('#privacidad');
+      if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); var s = d.querySelector('summary'); if (s) s.focus({ preventScroll: true }); }
+    });
+  });
 
     var cfg = window.NODORURAL_CONFIG || {};
   var ctaFin = $('#cta-financiacion');
@@ -980,8 +1002,12 @@ window.NODORURAL_CONFIG = {
     ['field-0', 'field-1', 'field-2', 'field-3', 'field-4'].forEach(function (n) { fd.append(n, form.elements[n].value.trim()); });
     var ctrl = ('AbortController' in window) ? new AbortController() : null;
     var tm = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
-    fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: fd, signal: ctrl ? ctrl.signal : undefined })
-      .then(function () { try { localStorage.setItem('nr_ult', String(Date.now())); } catch (x) {} form.reset(); vista('ok'); })
+    fetch(FORM_URL, { method: 'POST', body: fd, signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        try { localStorage.setItem('nr_ult', String(Date.now())); } catch (x) {}
+        form.reset(); vista('ok');
+      })
       .catch(function () { vista('ko'); })
       .then(function () { clearTimeout(tm); enviando = false; btn.disabled = false; btn.textContent = 'Enviar'; });
   });
